@@ -1,6 +1,7 @@
 package com.reddit.reddit_clone.jwt;
 
 import java.security.Key;
+import java.time.Instant;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,9 +18,11 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Service
-class JwtServiceImpl implements JwtService {
+public class JwtServiceImpl implements JwtService {
 	@Value("${JWT_SECRET_KEY}")
 	private String jwtSecretKey;
+	@Value("${JWT_EXPIRATION_DATE}")
+	private Long jwtExpirationInMilliseconds;
 
 	@Override
 	public String extractUsername(String token) {
@@ -43,22 +46,26 @@ class JwtServiceImpl implements JwtService {
 		return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
 	}
 
+	public Long getjwtExpirationDate() {
+		return jwtExpirationInMilliseconds;
+	}
+
 	private Claims extractAllClaims(String token) {
 		return Jwts.parserBuilder()
-						.setSigningKey(getSignInKey())
-						.build()
-						.parseClaimsJws(token)
-						.getBody();
+			.setSigningKey(getSignInKey())
+			.build()
+			.parseClaimsJws(token)
+			.getBody();
 	}
 
 	private String generateToken(Map<String, Object> extractClaims, UserDetails userDetails) {
 		return Jwts.builder()
-						.setClaims(extractClaims)
-						.setSubject(userDetails.getUsername())
-						.setIssuedAt(new Date(System.currentTimeMillis()))
-						.setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 20))
-						.signWith(getSignInKey(), SignatureAlgorithm.HS256)
-						.compact();
+			.setClaims(extractClaims)
+			.setSubject(userDetails.getUsername())
+			.setIssuedAt(new Date(System.currentTimeMillis()))
+			.setExpiration(new Date(System.currentTimeMillis() + jwtExpirationInMilliseconds))
+			.signWith(getSignInKey(), SignatureAlgorithm.HS256)
+			.compact();
 
 	}
 

@@ -9,6 +9,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.reddit.reddit_clone.refreshToken.RefreshTokenRequest;
+import com.reddit.reddit_clone.refreshToken.RefreshTokenService;
+
+import jakarta.validation.Valid;
+
 // import com.reddit.reddit_clone.auth.LoginRequest;
 // import com.reddit.reddit_clone.auth.LoginResponse;
 // import com.reddit.reddit_clone.auth.RegisterRequest;
@@ -21,6 +26,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class AuthController {
 	private final AuthService authService;
+	private final RefreshTokenService refreshTokenService;
 
 	@PostMapping("/signup")
 	public ResponseEntity<String> signup(@RequestBody RegisterRequest registerRequest) {
@@ -38,6 +44,18 @@ public class AuthController {
 	public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
 		LoginResponse loginResponse = authService.login(loginRequest);
 		return ResponseEntity.ok(loginResponse);
+	}
+
+	@PostMapping("/refreshToken")
+	public ResponseEntity<LoginResponse> refreshToken(@RequestBody RefreshTokenRequest refreshTokenRequest) {
+		LoginResponse loginResponse = authService.refreshToken(refreshTokenRequest);
+		return ResponseEntity.ok(loginResponse);
+	}
+
+	@PostMapping("/logout")
+	public ResponseEntity<String> logout(@Valid @RequestBody RefreshTokenRequest refreshTokenRequest ) {
+		refreshTokenService.deleteRefreshToken(refreshTokenRequest.getRefreshToken());
+		return new ResponseEntity<>("Refresh token deleted successfully.", HttpStatus.OK);
 	}
 }
 
