@@ -35,9 +35,12 @@ StringBoot jpa and hibernate,
 
 Flyway
 
+## lab 8
 
+implement API's
+REST API, SOAP, gRPC, GraphQL
 
-## stuff
+## lab 9
 
 Authentication vs Authorization
 Frameworks vs Methods
@@ -47,16 +50,11 @@ Types of authentication
 Basic auth methods: Basic, Digest, ApiKeys, Session
 Token-based Auth: Bearer & JWT Tokens, Access & Refresh token,
 OAuth2 and OIDC: OAuth2, OpenID Connect
-SSO
+SSI
 
-## Major stuff
+## lab 10
 
-- post
-- subreddit
-- user
-
-Everybody can create post or subreddit.
-They can delete only the posts or subreddits of themself.
+microservices, redis (optional), docker.
 
 
 
