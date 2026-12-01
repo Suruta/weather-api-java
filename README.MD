@@ -1,5 +1,4 @@
 # Moving from weather alert platform to Reddit clone
-soon
 
 ## Git commands, frequently used
 
@@ -52,3 +51,71 @@ Update desired user manually with psql
 ```sql
 UPDATE users SET role = 'ADMIN' WHERE user_id = 1
 ```
+
+## If you accidentally commited to non-desired branch do this
+
+```cmd
+# 1. Create dev from your current state (keeps the commit)
+git checkout dev
+git cherry-pick main        # applies the latest commit onto dev
+```
+
+```cmd
+# 2. Remove the commit from main
+git checkout main
+git reset --hard HEAD~1     # use HEAD~N if you made N commits
+```
+
+### kafka
+
+pull the image
+```cmd
+docker pull lensesio/fast-data-dev
+```
+
+run the kafka cluster
+```cmd
+docker run --rm -d \
+	--network kafka-net \
+	-p 2181:2181 \
+	-p 3030:3030 \
+	-p 9092:9092 \
+	-p 8081:8081 \
+	-p 8082:8082 \
+	-e ADV_HOST_kafka-cluster \
+	--name kafka-cluster \
+	lensesio/fast-data-dev
+```
+
+run the kafka ui
+```cmd
+docker run --rm -d \
+	--network kafka-net \
+	-p 8080:8080 \
+	-e DYNAMIC_CONFIG_ENABLED=true \
+	--name kafka-ui \
+	kafbat/kafka-ui
+```
+
+<!-- pull the image(the project was transfered to kafbat/kafka-ui)
+```cmd
+docker run --rm -d \
+	--network kafka-net \
+	-p 7000:8080 \
+	-e DYNAMIC_CONFIG_ENABLED=true \
+	--name kafka-ui \
+	provectuslabs/kafka-ui
+``` -->
+
+
+
+
+
+
+
+
+
+
+
+
+
