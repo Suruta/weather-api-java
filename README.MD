@@ -66,46 +66,7 @@ git checkout main
 git reset --hard HEAD~1     # use HEAD~N if you made N commits
 ```
 
-### kafka
 
-pull the image
-```cmd
-docker pull lensesio/fast-data-dev
-```
-
-run the kafka cluster
-```cmd
-docker run --rm -d \
-	--network kafka-net \
-	-p 2181:2181 \
-	-p 3030:3030 \
-	-p 9092:9092 \
-	-p 8081:8081 \
-	-p 8082:8082 \
-	-e ADV_HOST_kafka-cluster \
-	--name kafka-cluster \
-	lensesio/fast-data-dev
-```
-
-run the kafka ui
-```cmd
-docker run --rm -d \
-	--network kafka-net \
-	-p 8080:8080 \
-	-e DYNAMIC_CONFIG_ENABLED=true \
-	--name kafka-ui \
-	kafbat/kafka-ui
-```
-
-<!-- pull the image(the project was transfered to kafbat/kafka-ui)
-```cmd
-docker run --rm -d \
-	--network kafka-net \
-	-p 7000:8080 \
-	-e DYNAMIC_CONFIG_ENABLED=true \
-	--name kafka-ui \
-	provectuslabs/kafka-ui
-``` -->
 
 
 
