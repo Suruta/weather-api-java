@@ -1,5 +1,4 @@
 # Moving from weather alert platform to Reddit clone
-soon
 
 ## Git commands, frequently used
 
@@ -52,3 +51,32 @@ Update desired user manually with psql
 ```sql
 UPDATE users SET role = 'ADMIN' WHERE user_id = 1
 ```
+
+## If you accidentally commited to non-desired branch do this
+
+```cmd
+# 1. Create dev from your current state (keeps the commit)
+git checkout dev
+git cherry-pick main        # applies the latest commit onto dev
+```
+
+```cmd
+# 2. Remove the commit from main
+git checkout main
+git reset --hard HEAD~1     # use HEAD~N if you made N commits
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
