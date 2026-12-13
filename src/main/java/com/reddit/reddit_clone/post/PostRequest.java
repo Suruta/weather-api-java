@@ -11,5 +11,5 @@ public class PostRequest {
 	private String postName;
 	private String url;
 	private String description;
-	private Long subredditId;
+	private String subredditName;
 }

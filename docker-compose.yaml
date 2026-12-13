@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: 'postgres:18'
+    container_name: 'reddit-db'
+    ports:
+      - 5433:5432
+    environment:
+      - 'POSTGRES_USER=${DB_USERNAME}'
+      - 'POSTGRES_PASSWORD=${DB_PASSWORD}'
+      - 'POSTGRES_DB=reddit_db'
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

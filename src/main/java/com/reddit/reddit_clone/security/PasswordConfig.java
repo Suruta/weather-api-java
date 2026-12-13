@@ -1,4 +1,4 @@
-package com.reddit.reddit_clone.config;
+package com.reddit.reddit_clone.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
