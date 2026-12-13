@@ -24,7 +24,7 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception {
 		http
-			// .cors(Customizer.withDefaults())
+			.cors(Customizer.withDefaults())
 			.addFilterBefore(
 				jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
 			.csrf(csrf -> csrf.disable())
